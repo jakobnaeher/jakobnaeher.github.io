@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="de">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Kontakt — Apps by Jakob Näher</title>
+<meta name="description" content="Fragen, Fehlermeldungen und Anliegen zu deinen Daten, für jede App.">
+<style>:root { --a:#1F4E79; --b:#5B8DB8; }
+* { margin:0; padding:0; box-sizing:border-box; }
+body { font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif; color:#1d1d1f; background:#fafafa; line-height:1.6; }
+.header { background: linear-gradient(135deg, var(--a), var(--b)); color:white; padding:48px 24px; text-align:center; }
+.header h1 { font-size:30px; margin-bottom:6px; letter-spacing:-0.01em; }
+.header p { font-size:17px; opacity:.92; }
+.header a { color:white; }
+.container { max-width:700px; margin:0 auto; padding:32px 24px 56px; }
+h2 { font-size:22px; margin:34px 0 14px; }
+h3 { font-size:16px; margin:18px 0 6px; }
+p, li { font-size:16px; color:#333; }
+ul { padding-left:22px; margin:8px 0 12px; }
+.card { background:white; border-radius:14px; padding:20px 22px; margin-bottom:12px; box-shadow:0 1px 3px rgba(0,0,0,.08); }
+.card h3 { margin-top:0; }
+.card p { font-size:15px; color:#555; }
+.nav { font-size:14px; margin-bottom:4px; }
+.nav a { color:var(--a); text-decoration:none; margin-right:14px; }
+.muted { color:#6e6e73; font-size:14px; }
+a { color:var(--a); }
+footer { max-width:700px; margin:0 auto; padding:0 24px 40px; color:#6e6e73; font-size:13px; }
+table { border-collapse:collapse; width:100%; margin:10px 0 16px; font-size:15px; }
+td, th { text-align:left; padding:8px 10px; border-bottom:1px solid #e5e5ea; vertical-align:top; }
+th { color:#6e6e73; font-weight:600; font-size:13px; text-transform:uppercase; letter-spacing:.04em; }
+
+label { display:block; font-size:15px; font-weight:600; margin:16px 0 6px; }
+select, input, textarea { width:100%; font:inherit; font-size:16px; padding:10px 12px; border:1px solid #d2d2d7; border-radius:10px; background:white; }
+textarea { min-height:170px; resize:vertical; }
+button { margin-top:18px; font:inherit; font-size:16px; font-weight:600; color:white; background:var(--a); border:0; border-radius:10px; padding:12px 22px; cursor:pointer; }
+button[disabled] { opacity:.6; }
+.hp { position:absolute; left:-10000px; width:1px; height:1px; overflow:hidden; }
+#status { margin-top:14px; font-size:15px; }
+</style>
+</head>
+<body>
+<div class="header"><h1>Kontakt</h1><p>Fragen, Fehlermeldungen und Anliegen zu deinen Daten, für jede App.</p></div>
+<div class="container">
+<div class="nav"><a href="/contact/">English</a></div>
+<form id="f" novalidate>
+<label for="app">App</label>
+<select id="app" name="app"><option value="roomthread">Roomthread</option><option value="whenwego">WhenWeGo</option><option value="loopkeeper">Loopkeeper</option><option value="in-their-words">In Their Words</option><option value="pulse">Pulse</option><option value="equant">Equant</option><option value="other">Andere</option></select>
+<label for="topic">Worum geht es?</label>
+<select id="topic" name="topic"><option value="support">Support oder eine Frage</option><option value="privacy">Datenschutz oder ein Anliegen zu deinen Daten</option><option value="terms">Nutzungsbedingungen</option><option value="other">Etwas anderes</option></select>
+<label for="reply_to">Deine E-Mail-Adresse, falls du eine Antwort möchtest (freiwillig)</label>
+<input id="reply_to" name="reply_to" type="email" autocomplete="email" maxlength="254">
+<label for="message">Deine Nachricht</label>
+<textarea id="message" name="message" maxlength="5000" required></textarea>
+<div class="hp" aria-hidden="true"><label for="website">Website</label><input id="website" name="website" tabindex="-1" autocomplete="off"></div>
+<button id="send" type="submit">Senden</button>
+<p id="status" role="status" aria-live="polite"></p>
+</form>
+<p class="muted" style="margin-top:28px">Deine Nachricht und, falls angegeben, deine E-Mail-Adresse werden auf dem Server der Apps (Supabase) nur gespeichert, um sie zu beantworten, und gelöscht, sobald das Anliegen erledigt ist. Sonst wird nichts über dich erfasst.</p>
+</div>
+<footer>Apps von Jakob Näher · <a href="/">Alle Apps</a></footer>
+<script>
+(function () {
+  var p = new URLSearchParams(location.search), f = document.getElementById('f'), s = document.getElementById('status'), b = document.getElementById('send');
+  var app = p.get('app'), topic = p.get('topic');
+  if (app && f.app.querySelector('option[value="' + app + '"]')) f.app.value = app;
+  if (topic && f.topic.querySelector('option[value="' + topic + '"]')) f.topic.value = topic;
+  f.addEventListener('submit', function (e) {
+    e.preventDefault();
+    var m = f.message.value.trim();
+    if (m.length < 5) { s.textContent = 'Bitte schreib etwas mehr.'; return; }
+    b.disabled = true; b.textContent = 'Wird gesendet…'; s.textContent = '';
+    fetch('https://tjttegowqnsyvnqzbyqr.supabase.co/functions/v1/contact', {
+      method: 'POST', headers: { 'content-type': 'application/json' },
+      body: JSON.stringify({ app: f.app.value, topic: f.topic.value, lang: 'de', reply_to: f.reply_to.value.trim(), message: m, website: f.website.value })
+    }).then(function (r) { return r.json().then(function (j) { return { status: r.status, j: j }; }); })
+      .then(function (x) {
+        if (x.j && x.j.ok) { f.reset(); s.textContent = 'Danke. Deine Nachricht ist angekommen.'; }
+        else if (x.status === 429) { s.textContent = 'Gerade kommen viele Nachrichten an. Bitte versuch es in einer Stunde noch einmal.'; }
+        else { s.textContent = 'Die Nachricht konnte nicht gesendet werden. Bitte prüfe sie und versuch es noch einmal.'; }
+      })
+      .catch(function () { s.textContent = 'Die Nachricht konnte nicht gesendet werden. Bitte prüfe sie und versuch es noch einmal.'; })
+      .then(function () { b.disabled = false; b.textContent = 'Senden'; });
+  });
+})();
+</script>
+</body>
+</html>
