@@ -4,26 +4,45 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Equant — Privacy Policy</title>
-<meta name="description" content="What Equant does with the information you give it.">
+<meta name="description" content="What Equant does with the information the app handles.">
 <link rel="canonical" href="https://jakobnaeher.github.io/apps/equant/privacy/">
 <link rel="stylesheet" href="/apps/equant/style.css">
 </head>
 <body><main class="wrap"><article>
-<header><h1>Equant — Privacy Policy</h1><p>Updated December 5, 2026</p></header>
-<p>Equant is a calculator and notebook for company figures you enter yourself. This policy explains what happens to the information you give it. It matches the policy shown in the app under Settings → Privacy Policy.</p>
-<h2>No accounts</h2><p>Equant has no sign-in and no accounts. It does not collect your name, email address, phone number, contacts, location, photos, advertising identifier, or financial details about you.</p>
-<h2>Stored on your device</h2><p>The companies and figures you enter, and your acknowledgement of the disclosure shown at first launch, stay on your device. You can delete one company, or all of them in Settings → Your data. Deleting the app removes them too.</p>
-<h2>Sent to Equant's server, only when you ask an AI question</h2><p>When you agree to use AI and ask a question, the app sends the question, the company name, the optional ticker, the currency and the figures you entered for that company to Equant's server. The server works out the same ratios the app shows and sends the question, company name, currency, figures and ratios to OpenAI, which picks the figures that relate to your question. Equant's server does not store the question or the figures; its own request log records only the address path, response code, timing and a request id.</p>
-<p>When a company page opens, the app asks the server whether AI questions are available. That request carries no content.</p>
-<p>As with any internet request, the hosting provider sees your IP address in order to deliver the response, and Equant uses it to limit abuse. Equant's own request log does not record IP addresses.</p>
-<h2>Who processes data for Equant</h2><ul>
-<li><strong>OpenAI</strong>, only for the AI questions you choose to ask. Equant asks OpenAI not to store the request. OpenAI processes API requests under its <a href="https://platform.openai.com/docs/guides/your-data">API data controls</a>, which may include keeping them for a limited time for abuse monitoring.</li>
-<li><strong>Railway</strong> (server hosting) and <strong>Supabase</strong> (a database that holds only a daily count of AI questions, with no question content or personal data).</li></ul>
-<p>Equant does not sell personal information, share it with advertisers, or track you across apps and websites. The app contains no analytics, advertising or crash-reporting SDKs.</p>
-<h2>Feedback emails</h2><p>Settings → Send feedback opens a prefilled email in your mail app. You decide whether to send it; your email provider delivers it. If you email support, the developer receives your email address and message.</p>
-<h2>This website</h2><p>These static pages contain no analytics, advertising, embedded media or forms. They are hosted by GitHub Pages; GitHub states that it logs visitors' IP addresses for security purposes (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages data collection</a>).</p>
-<h2>Children</h2><p>Equant is not directed at children.</p>
-<h2>Requests and changes</h2><p>For a question or a request about your data, use <a href="/contact/?app=equant">the contact form</a>. When what Equant processes changes, this policy is updated here and in the app.</p>
+<header><h1>Equant — Privacy Policy</h1><p>Effective date: 12 December 2026</p></header>
+<p class="muted">This is the policy the app shows under Settings → Privacy Policy.</p>
+<p>Equant shows research ratings for stocks and equity ETFs. Every user sees the same ratings. This policy explains what happens to the information the app handles. Equant is operated by the developer named on its App Store listing.</p>
+<h2>1. No accounts</h2>
+<p>Equant has no sign-in and no accounts. It does not collect your name, email address, phone number, contacts, location, photos, advertising identifier, or financial details about you, and it does not connect to brokerage accounts.</p>
+<h2>2. Stored on your iPhone</h2>
+<ul>
+<li>Your watchlist, and the last rating seen for each entry. Rating-change alerts are worked out on your iPhone from these.</li>
+<li>Your recent searches. You can clear them on the Search tab.</li>
+<li>Copies of pages you opened recently, so they can be shown when the connection drops.</li>
+<li>Your settings, your acknowledgement of the disclosure shown at first launch, and whether you agreed to AI questions.</li></ul>
+<p>These stay on your iPhone. Settings → Clear watchlist empties the watchlist; deleting the app removes everything.</p>
+<h2>3. Sent to Equant's server</h2>
+<ul>
+<li>The search text you type and the ticker of each stock or ETF you open, so the server can return the public figures and ratings for it.</li>
+<li>The tickers on your watchlist when the app refreshes their ratings and charts. The server answers and does not keep the list.</li>
+<li>When you agree to AI questions about a rating and ask one: your question, and your earlier questions and answers in the same conversation (up to four). Leave personal and brokerage details out of your questions.</li></ul>
+<p>None of these requests carries an account, a device identifier or an advertising identifier. As with any internet request, our hosting provider sees your IP address in order to deliver the response, and Equant uses it to limit abuse. Equant's own request log records the address path of a request (for a stock page this includes its ticker), the response code, the timing and a request id. It does not record IP addresses, search text or questions.</p>
+<h2>4. Who processes data for Equant</h2>
+<ul>
+<li>OpenAI, only for the questions you choose to ask about a rating. Before the first question the app asks for your agreement. The server then sends your question, the earlier questions and answers of that conversation, and the stock's name, ticker, rating figures and the notes Equant attached to the rating, which are the same for every user. It sends nothing that identifies you or your device, and not your watchlist. Equant asks OpenAI not to store the request (store: false). OpenAI processes API requests under its own API data controls, which may include keeping them for a limited time for abuse monitoring. To withdraw your agreement, tap Withdraw AI permission on the Ask about this rating screen.</li>
+<li>Market-data providers, which supply the figures behind the ratings. The server asks them for market data by ticker; nothing about you is sent to them. Settings → About → Data sources lists them.</li>
+<li>Railway (server hosting) and Supabase (the database with the published figures and ratings and a daily count of AI questions; it holds no personal data).</li></ul>
+<p>Equant does not sell personal information, share it with advertisers, or track you across apps and websites. The app contains no analytics, advertising, or crash-reporting SDKs.</p>
+<h2>5. Feedback messages</h2>
+<p>Settings → Send feedback sends your message to Equant's contact inbox (a database hosted by Supabase) when you tap Send feedback. The message includes what you wrote, the feedback category, the ticker if you report a data issue, the app version, iOS version and device model, and your e-mail address only if you enter one to get an answer. Messages are deleted once the matter is closed.</p>
+<h2>6. Your choices and rights</h2>
+<p>You can clear your recent searches and your watchlist, withdraw AI permission, turn rating-change alerts off in Settings, and remove everything stored on your iPhone by deleting the app. Depending on where you live, laws such as the GDPR or the CCPA give you rights to access, correct or delete personal data and to object to its use. Equant keeps no account and no profile of you. If you sent a feedback message and want it deleted, or have another request, use Settings → Send feedback or <a href="/contact/?app=equant">the contact form</a>.</p>
+<h2>7. Children</h2>
+<p>Equant is not directed at children.</p>
+<h2>8. Changes and contact</h2>
+<p>When what Equant processes changes, this policy is updated in the app and on the support page. Contact: Settings → Send feedback, or <a href="/contact/?app=equant">the contact form</a>.</p>
+<h2>This website</h2>
+<p>The pages about Equant on this website contain no analytics, advertising or embedded media. They are hosted by GitHub Pages; GitHub states that it logs visitors' IP addresses for security purposes (<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/what-is-github-pages#data-collection">GitHub Pages data collection</a>). The <a href="/contact/?app=equant">contact form</a> stores your message and, if you give one, your e-mail address on the apps' server (Supabase) only so that they can be answered, and deletes them once the matter is closed.</p>
 <nav class="links" aria-label="Equant pages"><a href="/apps/equant/">Equant</a><a href="/apps/equant/support/">Support</a><a href="/apps/equant/privacy/">Privacy</a><a href="/apps/equant/terms/">Terms</a><a href="/apps/equant/methodology/">Methodology</a><a href="/">All apps</a></nav>
-<footer><p class="muted">Equant · <a href="/contact/?app=equant">Contact</a> · Updated December 5, 2026</p></footer>
+<footer><p class="muted">Equant · <a href="/contact/?app=equant">Contact</a> · Effective 12 December 2026</p></footer>
 </article></main></body></html>

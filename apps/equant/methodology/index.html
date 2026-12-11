@@ -4,28 +4,147 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <title>Equant — Methodology</title>
-<meta name="description" content="How Equant calculates each ratio from the figures you enter.">
+<meta name="description" content="How the Equant Rating is calculated.">
 <link rel="canonical" href="https://jakobnaeher.github.io/apps/equant/methodology/">
 <link rel="stylesheet" href="/apps/equant/style.css">
 </head>
 <body><main class="wrap"><article>
-<header><h1>Equant — Methodology</h1><p>Updated December 5, 2026</p></header>
-<p>Every ratio is calculated on your device from the figures you entered; the server uses the same rules when you ask an AI question. A ratio appears only when the figures it needs are present and, where it divides, the divisor is positive. Amounts entered in thousands, millions or billions are converted to exact amounts first, so ratios do not depend on the scale.</p>
-<h2>Valuation</h2><ul>
-<li><strong>P/E on reported earnings</strong> = share price ÷ diluted earnings per share (both positive).</li>
-<li><strong>P/E on your next-year estimate</strong> = share price ÷ your next-year earnings estimate (both positive). Equant does not supply estimates.</li>
-<li><strong>Earnings yield</strong> = diluted earnings per share ÷ share price (price positive).</li>
-<li><strong>P/E at a price you choose</strong> = the price you type ÷ diluted earnings per share.</li></ul>
-<h2>Growth</h2><ul><li><strong>Earnings per share, revenue and net income growth</strong> = this year ÷ prior year − 1 (prior year positive).</li></ul>
-<h2>Profitability and cash</h2><ul>
-<li><strong>Net margin</strong> = net income ÷ revenue (revenue positive).</li>
-<li><strong>Operating cash flow to net income</strong> = operating cash flow ÷ net income (net income positive).</li>
-<li><strong>Equipment purchases as a share of operating cash</strong> = property and equipment purchases ÷ operating cash flow (operating cash flow positive).</li>
-<li><strong>Operating cash flow after equipment purchases</strong> = operating cash flow − property and equipment purchases.</li></ul>
-<h2>Balance sheet</h2><ul>
-<li><strong>Long-term debt to equity</strong> = long-term debt ÷ stockholders' equity (equity positive).</li>
-<li><strong>Cash to long-term debt</strong> = cash and cash equivalents ÷ long-term debt (debt positive).</li></ul>
-<h2>AI questions</h2><p>When you ask, OpenAI receives your question with the entered figures and these ratios and may return up to four of their identifiers. Equant checks that each identifier was offered, then shows those figures with its own fixed explanations. Requests for buy or sell views, prices to pay or predictions return no figures.</p>
+<header><h1>Equant — Methodology</h1><p>Model version 1.6.1 — public technical summary</p></header>
+<p class="lead">
+The Equant Rating is the output of a deterministic formula
+applied uniformly to provider-sourced market, fundamental, and analyst data.
+The same inputs produce the same rating for every user.
+</p>
+
+<section class="callout" aria-labelledby="research-only-title">
+<h2 id="research-only-title">General research only</h2>
+<p>
+Equant publishes model-based market research. It is not a
+broker-dealer, investment adviser, exchange, custodian, or trading
+platform, and it does not provide personalized financial,
+investment, tax, or legal advice. Ratings do not consider your
+financial situation, objectives, risk tolerance, or time horizon.
+Investing involves risk, including possible loss of principal. Data
+may be delayed, incomplete, or inaccurate.
+</p>
+</section>
+
+<h2>Formula at a glance</h2>
+<p>For stocks:</p>
+<pre><code>combinedScore = 0.60 × valuationScore + 0.40 × analystScore</code></pre>
+<p>For ETFs:</p>
+<pre><code>combinedScore = 0.70 × valuationScore + 0.30 × analyst/fundScore (if available)</code></pre>
+<p>
+Each component is a 0–100 score. Their combination produces a
+0–100 combined score, which maps to a rating label via fixed
+thresholds (see "Bands" below). If ETF analyst/fund score data is
+unavailable, ETFs use valuation only and confidence is capped by
+holdings-valuation coverage and freshness.
+</p>
+
+<h2>Valuation score</h2>
+<p>
+Forward P/E ratio is computed as
+<code>price ÷ next-fiscal-year EPS estimate</code>. We compare the
+asset's forward P/E to a peer group's distribution and score along
+two axes:
+</p>
+<ul>
+<li><strong>Relative discount</strong> — how much cheaper or more
+expensive the asset is than the peer median, banded into a
+0–100 score.</li>
+<li><strong>Percentile rank</strong> — where the asset sits inside
+the peer distribution.</li>
+</ul>
+<p>
+We winsorise the peer distribution before taking the median when
+the cohort is large enough to make outlier clipping meaningful,
+and skip valuation entirely when next-year EPS is negative,
+missing, or too uncertain (rather than publishing a misleading
+number).
+</p>
+
+<h2>Analyst score</h2>
+<p>
+We map third-party analyst rating buckets to a 0–100 scale weighted by
+coverage:
+</p>
+<ul>
+<li>Strong Buy → 100</li>
+<li>Buy / Outperform / Overweight → 75</li>
+<li>Hold / Neutral → 50</li>
+<li>Sell → 25</li>
+<li>Strong Sell → 0</li>
+</ul>
+<p>
+Weight is reduced when analyst data is older than 6 months
+(× 0.5), and the analyst signal is excluded entirely when older
+than 12 months or when fewer than 3 analysts cover the asset.
+</p>
+
+<h2>Confidence</h2>
+<p>
+Each rating ships with a confidence label (High / Medium / Low /
+Insufficient). Confidence is driven by:
+</p>
+<ul>
+<li>Peer-group size and specificity — same-industry tiers
+(country &gt; region &gt; global) are always preferred over
+cross-industry sector tiers, and at least 3 comparable peers are
+required for the valuation signal to count at all.</li>
+<li>Data freshness (price age, EPS-estimate age, analyst age).</li>
+<li>Analyst coverage and EPS-estimate dispersion.</li>
+<li>For ETFs: the fraction of holdings with valid forward P/Es.</li>
+</ul>
+<p>
+When confidence is Low, we cap the rating: no Strong Buy or Strong
+Sell. When confidence is Insufficient, the rating reads
+"Insufficient Data" rather than guessing.
+</p>
+
+<h2>Bands</h2>
+<pre><code>≥ 80   Strong Buy
+≥ 65   Buy
+≥ 45   Neutral
+≥ 30   Sell
+&lt; 30   Strong Sell</code></pre>
+
+<h2>Reliability notes &amp; warnings</h2>
+<p>
+We attach reliability notes whenever a specific data condition
+could be quietly reducing the trustworthiness of the rating —
+dispersed analyst EPS estimates, forward P/E that diverges from
+trailing (when the data provider supplies a trailing P/E), a
+scattered peer group, or a rating that has been flipping around
+a band boundary. These are surfaced explicitly rather than
+hidden inside a single confidence label. Signals whose inputs a
+provider does not supply are skipped — never guessed.
+</p>
+<p>
+A "potential value trap" flag fires when an asset trades at a
+meaningful discount AND provider-supplied analyst rating buckets
+are split or skew negative — cheap can be cheap for a reason.
+</p>
+
+<h2>What's NOT in the rating</h2>
+<ul>
+<li>Your portfolio. Your tax situation. Your risk tolerance. Your
+time horizon. The same rating is published to every user.</li>
+<li>Macroeconomic forecasting, geopolitical scenarios, or
+private-event speculation.</li>
+<li>Insider transactions, options flow, social-media sentiment, or
+alternative datasets.</li>
+<li>Technical analysis (chart patterns, moving averages, RSI).</li>
+</ul>
+
+<h2>Versioning</h2>
+<p>
+Every persisted rating snapshot carries the model version that
+produced it. When we update the methodology, the version is
+bumped and the change is documented in the public changelog.
+Older ratings retain their original version attribution; we do
+not retroactively re-score history under a new model.
+</p>
 <nav class="links" aria-label="Equant pages"><a href="/apps/equant/">Equant</a><a href="/apps/equant/support/">Support</a><a href="/apps/equant/privacy/">Privacy</a><a href="/apps/equant/terms/">Terms</a><a href="/apps/equant/methodology/">Methodology</a><a href="/">All apps</a></nav>
-<footer><p class="muted">Equant · <a href="/contact/?app=equant">Contact</a> · Updated December 5, 2026</p></footer>
+<footer><p class="muted">Equant · <a href="/contact/?app=equant">Contact</a> · Model version 1.6.1</p></footer>
 </article></main></body></html>
